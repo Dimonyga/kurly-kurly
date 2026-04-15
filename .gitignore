@@ -1,0 +1,5 @@
+kurly-kurly
+/dist/
+/.idea/
+*.rpm
+*.deb

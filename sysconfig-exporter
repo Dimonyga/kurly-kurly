@@ -1,0 +1,5 @@
+MODE=exporter
+DSN=kurly:password@tcp(127.0.0.1:3306)/kurly?parseTime=true
+VMURL=http://127.0.0.1:8428
+EXPORT_INTERVAL_SEC=60
+EXPORT_BATCH=5000

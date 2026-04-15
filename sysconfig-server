@@ -1,0 +1,5 @@
+MODE=server
+DB_DSN=kurly:password@tcp(127.0.0.1:3306)/kurly
+HTTP_ADDR=:8080
+WEB_USER=admin
+WEB_PASSWORD=changeme

@@ -1,0 +1,27 @@
+stages:
+  - build
+
+build:
+  stage: build
+  tags:
+    - shell
+  only:
+    - tags
+  script:
+    - GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o kurly-kurly .
+    - fpm -s dir -t rpm -n kurly-kurly -v $CI_COMMIT_TAG --iteration $CI_PIPELINE_ID --rpm-dist el9
+        --before-install rpm-pre-install.sh
+        --config-files /etc/sysconfig/kurly-server
+        --config-files /etc/sysconfig/kurly-agent
+        --config-files /etc/sysconfig/kurly-exporter
+        kurly-kurly=/usr/bin/kurly-kurly
+        kurly-server.service=/lib/systemd/system/kurly-server.service
+        kurly-agent.service=/lib/systemd/system/kurly-agent.service
+        kurly-exporter.service=/lib/systemd/system/kurly-exporter.service
+        sysconfig-server=/etc/sysconfig/kurly-server
+        sysconfig-agent=/etc/sysconfig/kurly-agent
+        sysconfig-exporter=/etc/sysconfig/kurly-exporter
+    - mv *.rpm /opt/repo/x86_64/9/rpms
+    - rm -f kurly-kurly
+    - cd /opt/repo/x86_64/9
+    - createrepo .

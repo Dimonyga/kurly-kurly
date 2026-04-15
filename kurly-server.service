@@ -1,0 +1,23 @@
+[Unit]
+Description=kurly-kurly server
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=kurly
+Group=kurly
+ExecStart=/usr/bin/kurly-kurly
+Restart=on-failure
+RestartSec=5
+
+EnvironmentFile=/etc/sysconfig/kurly-server
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

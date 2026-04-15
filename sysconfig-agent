@@ -1,0 +1,4 @@
+MODE=agent
+SERVER_URL=http://yourserver:8080
+AGENT_TOKEN=your-agent-token-here
+CHECK_INTERVAL_SEC=60

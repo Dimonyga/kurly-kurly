@@ -1,0 +1,23 @@
+[Unit]
+Description=kurly-kurly exporter (MySQL -> VictoriaMetrics)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=kurly
+Group=kurly
+ExecStart=/usr/bin/kurly-kurly
+Restart=on-failure
+RestartSec=5
+
+EnvironmentFile=/etc/sysconfig/kurly-exporter
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
